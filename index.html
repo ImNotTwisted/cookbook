@@ -448,9 +448,9 @@ function nutritionHTML(n) {
     <section class="sec">
       <div class="nf">
         <h3>Nutrition Facts</h3>
-        <div class="serv">${esc(n.servings)} servings</div>
+        <div class="serv">${esc(n.servings)} containers</div>
         <div class="bar thick"></div>
-        <div class="cal"><div><small>Amount per serving</small><b>Calories</b></div><span class="big">${esc(n.calories)}</span></div>
+        <div class="cal"><div><small>Amount per container</small><b>Calories</b></div><span class="big">${esc(n.calories)}</span></div>
         <div class="bar med"></div>
         ${row("Protein", n.protein)}
         ${row("Total Carbs", n.carbs)}
