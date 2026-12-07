@@ -42,6 +42,20 @@ svg{display:block}
 .hero h1{font-size:42px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
 .hero p{color:var(--bar-dim);font-size:17px;margin-top:6px}
 
+/* Home: search + tag filter */
+.find{margin-top:20px}
+.search{display:flex;align-items:center;gap:10px;background:rgba(230,232,234,.07);border-radius:14px;padding:0 14px;min-height:50px;color:var(--dim)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--bar-ink);font:inherit;font-size:18px;padding:12px 0;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--bar-dim)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .clr{color:var(--dim);font-size:22px;line-height:1;padding:8px 2px 8px 8px}
+.search .clr[hidden]{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;min-height:40px;
+  background:rgba(230,232,234,.07);color:var(--bar-dim);transition:background .15s,color .15s}
+.tag.on{background:var(--accent);color:var(--accent-ink)}
+.tag:active{transform:scale(.96)}
+.empty{color:var(--dim);text-align:center;padding:30px 10px;font-size:18px}
 .list{display:grid;gap:12px;padding:22px var(--gut-r) calc(40px + var(--sa-b)) var(--gut-l)}
 .card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
   background:var(--card);border-radius:var(--r);padding:22px 18px 22px 22px;
@@ -179,7 +193,7 @@ const RECIPES = [
     steps: [
       ["Add chicken, ranch packet, stock, cream cheese to slow cooker.", "cookeradd"],
       ["Cook on high 3 hours.", "cookertimer"],
-      ["While chicken cooks, cook bacon.", "bacon"],
+      ["Once slow cooker is done, cook bacon.", "bacon"],
       ["Dice bacon.", "dicebacon"],
       ["Cook pasta.", "boilpasta"],
       ["Shred chicken.", "shred"],
@@ -341,19 +355,41 @@ function freshen(r, opening) {
 
 let current = null;
 
+/* Home filters: search by name + tags (a recipe must have every picked tag). Kept while the app is open. */
+const filter = { q: "", tags: new Set() };
+const ALL_TAGS = [...new Set(RECIPES.flatMap(r => r.chips || []))];
+const searchIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+
 function renderHome() {
   current = null;
   document.title = "Cookbook";
   app.innerHTML = `
-    <header class="hero"><h1>Cookbook</h1><p>${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</p></header>
-    <main class="list">
-      ${RECIPES.map(r => `
-        <button class="card" data-open="${esc(r.id)}">
-          ${STEP_PICS[r.pic] ? `<span class="art">${picSVG(r.pic)}</span>` : ""}
-          <div><div class="t">${esc(r.title)}</div><div class="m">${r.ingredients.length} ingredients · ${r.steps.length} steps</div></div>
-          <span class="go">${chevronR}</span>
-        </button>`).join("")}
-    </main>`;
+    <header class="hero"><h1>Cookbook</h1><p>${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</p>
+      <div class="find">
+        <label class="search">${searchIcon}<input id="q" type="search" placeholder="Search recipes" value="${esc(filter.q)}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button class="clr" data-clear aria-label="Clear search"${filter.q ? "" : " hidden"}>×</button></label>
+        ${ALL_TAGS.length ? `<div class="tags">${ALL_TAGS.map(t => `<button class="tag${filter.tags.has(t) ? " on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+      </div>
+    </header>
+    <main class="list" id="list"></main>`;
+  const q = document.getElementById("q");
+  q.addEventListener("input", () => { filter.q = q.value; paintList(); });
+  q.addEventListener("keydown", e => { if (e.key === "Enter") q.blur(); });
+  paintList();
+}
+
+function paintList() {
+  const words = filter.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = RECIPES.filter(r =>
+    words.every(w => r.title.toLowerCase().includes(w)) &&
+    [...filter.tags].every(t => (r.chips || []).includes(t)));
+  document.getElementById("list").innerHTML = shown.length ? shown.map(r => `
+    <button class="card" data-open="${esc(r.id)}">
+      ${STEP_PICS[r.pic] ? `<span class="art">${picSVG(r.pic)}</span>` : ""}
+      <div><div class="t">${esc(r.title)}</div><div class="m">${r.ingredients.length} ingredients · ${r.steps.length} steps</div></div>
+      <span class="go">${chevronR}</span>
+    </button>`).join("") : `<p class="empty">No recipes match.</p>`;
+  const clr = app.querySelector("[data-clear]"); if (clr) clr.hidden = !filter.q;
+  app.querySelectorAll("[data-tag]").forEach(b => b.classList.toggle("on", filter.tags.has(b.dataset.tag)));
 }
 
 function nutritionHTML(n) {
@@ -453,6 +489,8 @@ app.addEventListener("click", e => {
   const el = e.target.closest("button"); if (!el) return;
   if (el.dataset.open) { location.hash = "#/r/" + encodeURIComponent(el.dataset.open); return; }
   if ("back" in el.dataset) { location.hash = "#/"; return; }
+  if (el.dataset.tag !== undefined) { const t = el.dataset.tag; filter.tags.has(t) ? filter.tags.delete(t) : filter.tags.add(t); paintList(); return; }
+  if ("clear" in el.dataset) { e.preventDefault(); filter.q = ""; const q = document.getElementById("q"); q.value = ""; paintList(); return; }
   if (!current) return;
   const p = loadP(current.id);
   if (el.dataset.i !== undefined) toggle(p.i, +el.dataset.i);
