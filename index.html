@@ -165,7 +165,17 @@ function loadP(id) {
   try { const p = JSON.parse(localStorage.getItem(pkey(id))); if (p && p.i && p.s) return (mem[id] = p); } catch (e) {}
   return (mem[id] = { i: [], s: [] });
 }
-function saveP(id, p) { mem[id] = p; try { localStorage.setItem(pkey(id), JSON.stringify(p)); } catch (e) {} }
+function saveP(id, p) { p.t = Date.now(); mem[id] = p; try { localStorage.setItem(pkey(id), JSON.stringify(p)); } catch (e) {} }
+function clearP(id) { mem[id] = { i: [], s: [] }; try { localStorage.removeItem(pkey(id)); } catch (e) {} }
+
+/* Auto-clear: checks older than 12 h, or a finished recipe when it's opened again */
+const STALE_MS = 12 * 60 * 60 * 1000;
+function freshen(r, opening) {
+  const p = loadP(r.id);
+  const stale = p.t && Date.now() - p.t > STALE_MS;
+  const finished = p.s.length >= r.steps.length;
+  if (stale || (opening && finished)) clearP(r.id);
+}
 
 let current = null;
 
@@ -185,6 +195,7 @@ function renderHome() {
 
 function renderRecipe(r) {
   current = r;
+  freshen(r, true);
   document.title = r.title;
   app.innerHTML = `
     <div class="topbar"><button class="back" data-back>${chevronL}<span>Cookbook</span></button></div>
@@ -254,6 +265,9 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && current) { freshen(current, false); paint(); }
+});
 route();
 </script>
 </body>
