@@ -7,27 +7,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cookbook">
-<meta name="theme-color" content="#2A211B">
+<meta name="theme-color" content="#1F2224">
 <meta name="format-detection" content="telephone=no">
 <title>Cookbook</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
+/* Theme: Graphite (always dark, soft contrast) */
 :root{
-  --bar:#2A211B; --bar-ink:#FFF7EF; --bar-dim:rgba(255,247,239,.62);
-  --bg:#F6F1EA; --card:#FFFFFF; --ink:#1E1915; --dim:#7A6E64; --line:rgba(30,25,21,.10);
-  --accent:#C9592A; --accent-ink:#FFFFFF; --accent-soft:rgba(201,89,42,.10); --done:#A39A92;
+  color-scheme:dark;
+  --bar:#1F2224; --bar-ink:#E6E8EA; --bar-dim:rgba(230,232,234,.62);
+  --bg:#17191A; --card:#222527; --ink:#E6E8EA; --dim:#9BA1A6; --line:rgba(230,232,234,.09);
+  --accent:#7AB8FF; --accent-ink:#0B1A2B; --accent-soft:rgba(122,184,255,.14); --done:#646B71;
+  --chip:rgba(122,184,255,.16); --chip-ink:#BFDDFF; --nf-line:rgba(230,232,234,.25);
   --r:20px;
   --sa-t:env(safe-area-inset-top,0px); --sa-b:env(safe-area-inset-bottom,0px);
   --sa-l:env(safe-area-inset-left,0px); --sa-r:env(safe-area-inset-right,0px);
   --gut-l:calc(18px + var(--sa-l)); --gut-r:calc(18px + var(--sa-r));
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bar:#171310; --bg:#0F0C0A; --card:#1C1815; --ink:#F3EDE6; --dim:#A0958A;
-    --line:rgba(243,237,230,.10); --accent:#F08A4B; --accent-ink:#1A0F08;
-    --accent-soft:rgba(240,138,75,.14); --done:#6E655D;
-  }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
@@ -63,7 +59,7 @@ svg{display:block}
 .rhead{padding:2px var(--gut-r) 28px var(--gut-l)}
 .rhead h1{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:rgba(255,247,239,.12);color:var(--bar-ink);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
+.chip{background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
 
 main.recipe{padding:8px var(--gut-r) calc(40px + var(--sa-b)) var(--gut-l)}
 .sec{margin-top:26px}
@@ -95,19 +91,19 @@ main.recipe{padding:8px var(--gut-r) calc(40px + var(--sa-b)) var(--gut-l)}
 .step.on .num{background:transparent;color:var(--done);box-shadow:inset 0 0 0 2px var(--done)}
 .step:active{transform:scale(.985)}
 
-/* Nutrition Facts label (simplified) */
-.nf{background:#fff;color:#000;border:1.5px solid #000;border-radius:6px;padding:10px 14px 12px;
-  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 0 0 1px var(--line)}
+/* Nutrition Facts label (simplified, dark to match the theme) */
+.nf{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px 12px;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .nf h3{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1;margin-bottom:4px}
 .nf .serv{font-size:17px;padding-bottom:6px}
-.nf .bar{background:#000}
+.nf .bar{background:var(--ink)}
 .nf .bar.thick{height:10px}
 .nf .bar.med{height:5px}
 .nf .cal{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0 2px}
 .nf .cal small{display:block;font-size:13px;font-weight:700}
 .nf .cal b{font-size:30px;font-weight:900;line-height:1}
 .nf .cal .big{font-size:44px;font-weight:900;line-height:1}
-.nf .r{display:flex;justify-content:space-between;font-size:19px;padding:7px 0;border-top:1px solid #000}
+.nf .r{display:flex;justify-content:space-between;font-size:19px;padding:7px 0;border-top:1px solid var(--nf-line)}
 .nf .bar + .r{border-top:0}
 .nf .r b{font-weight:800}
 .nf .r.sub{padding-left:20px}
