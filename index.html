@@ -307,7 +307,7 @@ function paint() {
     const on = p.i.includes(+el.dataset.i);
     el.classList.toggle("on", on); el.setAttribute("aria-pressed", on);
   });
-  let next = r.steps.findIndex((_, k) => !p.s.includes(k));
+  const next = nowStep(r, p);
   app.querySelectorAll("[data-s]").forEach(el => {
     const k = +el.dataset.s, on = p.s.includes(k);
     el.classList.toggle("on", on); el.classList.toggle("now", k === next);
@@ -319,6 +319,23 @@ function paint() {
 
 function toggle(list, k) { const at = list.indexOf(k); at < 0 ? list.push(k) : list.splice(at, 1); }
 
+/* Current step: the one you jumped to (p.c), else the first step not done */
+function nowStep(r, p) {
+  if (Number.isInteger(p.c) && p.c < r.steps.length && !p.s.includes(p.c)) return p.c;
+  return r.steps.findIndex((_, k) => !p.s.includes(k));
+}
+/* Tap a step: current -> done (move on); done -> undo it; any other -> make it current */
+function tapStep(r, p, k) {
+  const now = nowStep(r, p);
+  if (p.s.includes(k)) { toggle(p.s, k); p.c = k; }
+  else if (k === now) {
+    p.s.push(k);
+    const after = r.steps.findIndex((_, j) => j > k && !p.s.includes(j));
+    p.c = after >= 0 ? after : undefined;
+  }
+  else p.c = k;
+}
+
 app.addEventListener("click", e => {
   const el = e.target.closest("button"); if (!el) return;
   if (el.dataset.open) { location.hash = "#/r/" + encodeURIComponent(el.dataset.open); return; }
@@ -326,7 +343,7 @@ app.addEventListener("click", e => {
   if (!current) return;
   const p = loadP(current.id);
   if (el.dataset.i !== undefined) toggle(p.i, +el.dataset.i);
-  else if (el.dataset.s !== undefined) toggle(p.s, +el.dataset.s);
+  else if (el.dataset.s !== undefined) tapStep(current, p, +el.dataset.s);
   else return;
   saveP(current.id, p); paint();
 });
