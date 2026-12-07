@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cookbook">
+<meta name="theme-color" content="#2A211B">
+<meta name="format-detection" content="telephone=no">
+<title>Cookbook</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bar:#2A211B; --bar-ink:#FFF7EF; --bar-dim:rgba(255,247,239,.62);
+  --bg:#F6F1EA; --card:#FFFFFF; --ink:#1E1915; --dim:#7A6E64; --line:rgba(30,25,21,.10);
+  --accent:#C9592A; --accent-ink:#FFFFFF; --accent-soft:rgba(201,89,42,.10); --done:#A39A92;
+  --r:20px;
+  --sa-t:env(safe-area-inset-top,0px); --sa-b:env(safe-area-inset-bottom,0px);
+  --sa-l:env(safe-area-inset-left,0px); --sa-r:env(safe-area-inset-right,0px);
+  --gut-l:calc(18px + var(--sa-l)); --gut-r:calc(18px + var(--sa-r));
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bar:#171310; --bg:#0F0C0A; --card:#1C1815; --ink:#F3EDE6; --dim:#A0958A;
+    --line:rgba(243,237,230,.10); --accent:#F08A4B; --accent-ink:#1A0F08;
+    --accent-soft:rgba(240,138,75,.14); --done:#6E655D;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  font:18px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);min-height:100dvh;
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+svg{display:block}
+
+/* Header band: dark so the white iOS status bar text stays readable */
+.hero,.rhead{background:var(--bar);color:var(--bar-ink);border-radius:0 0 30px 30px}
+.hero{padding:calc(var(--sa-t) + 30px) var(--gut-r) 30px var(--gut-l)}
+.hero h1{font-size:42px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.hero p{color:var(--bar-dim);font-size:17px;margin-top:6px}
+
+.list{display:grid;gap:12px;padding:22px var(--gut-r) calc(40px + var(--sa-b)) var(--gut-l)}
+.card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  background:var(--card);border-radius:var(--r);padding:22px 18px 22px 22px;
+  box-shadow:0 0 0 1px var(--line),0 2px 8px rgba(0,0,0,.04);transition:transform .12s}
+.card:active{transform:scale(.98)}
+.card .t{font-size:23px;font-weight:700;letter-spacing:-.01em}
+.card .m{color:var(--dim);font-size:16px;margin-top:3px}
+.card .go{margin-left:auto;color:var(--dim);flex:none}
+
+/* Recipe view */
+.topbar{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--bar-ink);
+  padding:calc(var(--sa-t) + 4px) var(--gut-r) 4px calc(6px + var(--sa-l))}
+.back{display:inline-flex;align-items:center;gap:2px;min-height:48px;padding:0 16px 0 4px;font-size:18px}
+.back:active{opacity:.5}
+.rhead{padding:2px var(--gut-r) 28px var(--gut-l)}
+.rhead h1{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,247,239,.12);color:var(--bar-ink);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:600}
+
+main.recipe{padding:8px var(--gut-r) calc(40px + var(--sa-b)) var(--gut-l)}
+.sec{margin-top:26px}
+.sec h2{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:0 6px 10px}
+.sec h2 .n{letter-spacing:0;font-variant-numeric:tabular-nums}
+.group{background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+
+.row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:64px;padding:14px 18px}
+.row + .row{border-top:1px solid var(--line)}
+.row:active{background:var(--accent-soft)}
+.tick{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--done);
+  display:grid;place-items:center;color:transparent;transition:background .15s,border-color .15s}
+.row.on .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ing{font-size:20px}
+.ing .q{font-weight:700}
+.row.on .ing{color:var(--done);text-decoration:line-through;text-decoration-thickness:2px}
+
+.steps{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:76px;
+  padding:16px 18px;background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line);
+  transition:box-shadow .15s,background .15s}
+.step .num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:19px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
+.step .txt{font-size:23px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.step.now{box-shadow:0 0 0 2.5px var(--accent);background:var(--card)}
+.step.now .num{background:var(--accent);color:var(--accent-ink)}
+.step.on .txt{color:var(--done)}
+.step.on .num{background:transparent;color:var(--done);box-shadow:inset 0 0 0 2px var(--done)}
+.step:active{transform:scale(.985)}
+
+.reset{display:block;margin:30px auto 0;min-height:48px;padding:0 22px;border-radius:999px;
+  color:var(--dim);font-size:17px;font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.reset:active{background:var(--accent-soft)}
+.src{display:block;width:max-content;margin:14px auto 0;padding:12px 16px;color:var(--accent);font-size:16px;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== Recipes =====
+   Steps: super short, one action each. */
+const RECIPES = [
+  {
+    id: "meal-prep-hamburger-helper",
+    title: "Meal Prep Hamburger Helper",
+    chips: ["Large electric skillet", "Meal prep"],
+    source: "https://www.youtube.com/shorts/X9cexzHO6ZI",
+    ingredients: [
+      ["1", "yellow onion"],
+      ["1 tbsp", "minced garlic"],
+      ["", "Salt & pepper"],
+      ["2 lb", "ground beef"],
+      ["", "Chili powder"],
+      ["", "Garlic powder"],
+      ["", "Paprika"],
+      ["28.5 oz", "protein bone broth (or 3.5 cups chicken stock)"],
+      ["12 oz", "box Brami protein pasta"],
+      ["3 tbsp", "tomato paste"],
+      ["2 cups", "shredded fat-free cheddar (7 oz bag)"]
+    ],
+    steps: [
+      "Chop onion.",
+      "Add onion to skillet.",
+      "Add garlic.",
+      "Add salt & pepper.",
+      "Cook onion until slightly soft.",
+      "Add beef.",
+      "Add chili powder, garlic powder, paprika.",
+      "Add broth.",
+      "Add raw pasta.",
+      "Cover.",
+      "Cook 15 min, until pasta is done.",
+      "Add tomato paste.",
+      "Add cheese.",
+      "Stir until cheese melts."
+    ]
+  }
+];
+
+/* ===== Keep screen on (always, no toggle) ===== */
+let wakeLock = null;
+async function keepAwake() {
+  if (!("wakeLock" in navigator) || wakeLock || document.visibilityState !== "visible") return;
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; });
+  } catch (e) { wakeLock = null; }
+}
+document.addEventListener("visibilitychange", keepAwake);
+document.addEventListener("pointerdown", keepAwake, { passive: true });
+keepAwake();
+
+/* ===== App ===== */
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chevronR = '<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l8 8-8 8"/></svg>';
+const chevronL = '<svg width="13" height="22" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"/></svg>';
+const check = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+const pkey = id => "cookbook:progress:" + id;
+const mem = {}; // works even if storage is unavailable
+function loadP(id) {
+  if (mem[id]) return mem[id];
+  try { const p = JSON.parse(localStorage.getItem(pkey(id))); if (p && p.i && p.s) return (mem[id] = p); } catch (e) {}
+  return (mem[id] = { i: [], s: [] });
+}
+function saveP(id, p) { mem[id] = p; try { localStorage.setItem(pkey(id), JSON.stringify(p)); } catch (e) {} }
+
+let current = null;
+
+function renderHome() {
+  current = null;
+  document.title = "Cookbook";
+  app.innerHTML = `
+    <header class="hero"><h1>Cookbook</h1><p>${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"}</p></header>
+    <main class="list">
+      ${RECIPES.map(r => `
+        <button class="card" data-open="${esc(r.id)}">
+          <div><div class="t">${esc(r.title)}</div><div class="m">${r.ingredients.length} ingredients · ${r.steps.length} steps</div></div>
+          <span class="go">${chevronR}</span>
+        </button>`).join("")}
+    </main>`;
+}
+
+function renderRecipe(r) {
+  current = r;
+  document.title = r.title;
+  app.innerHTML = `
+    <div class="topbar"><button class="back" data-back>${chevronL}<span>Cookbook</span></button></div>
+    <header class="rhead">
+      <h1>${esc(r.title)}</h1>
+      ${(r.chips || []).length ? `<div class="chips">${r.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
+    </header>
+    <main class="recipe">
+      <section class="sec">
+        <h2><span>Ingredients</span><span class="n" id="ni"></span></h2>
+        <div class="group">
+          ${r.ingredients.map(([q, n], k) => `
+            <button class="row" data-i="${k}" aria-pressed="false">
+              <span class="tick">${check}</span>
+              <span class="ing">${q ? `<span class="q">${esc(q)}</span> ` : ""}${esc(n)}</span>
+            </button>`).join("")}
+        </div>
+      </section>
+      <section class="sec">
+        <h2><span>Steps</span><span class="n" id="ns"></span></h2>
+        <div class="steps">
+          ${r.steps.map((s, k) => `
+            <button class="step" data-s="${k}" aria-pressed="false">
+              <span class="num">${k + 1}</span><span class="txt">${esc(s)}</span>
+            </button>`).join("")}
+        </div>
+      </section>
+      <button class="reset" data-reset>Start over</button>
+      ${r.source ? `<a class="src" href="${esc(r.source)}" target="_blank" rel="noopener">Original video</a>` : ""}
+    </main>`;
+  paint();
+}
+
+function paint() {
+  const r = current; if (!r) return;
+  const p = loadP(r.id);
+  app.querySelectorAll("[data-i]").forEach(el => {
+    const on = p.i.includes(+el.dataset.i);
+    el.classList.toggle("on", on); el.setAttribute("aria-pressed", on);
+  });
+  let next = r.steps.findIndex((_, k) => !p.s.includes(k));
+  app.querySelectorAll("[data-s]").forEach(el => {
+    const k = +el.dataset.s, on = p.s.includes(k);
+    el.classList.toggle("on", on); el.classList.toggle("now", k === next);
+    el.setAttribute("aria-pressed", on);
+  });
+  document.getElementById("ni").textContent = `${p.i.length}/${r.ingredients.length}`;
+  document.getElementById("ns").textContent = `${p.s.length}/${r.steps.length}`;
+}
+
+function toggle(list, k) { const at = list.indexOf(k); at < 0 ? list.push(k) : list.splice(at, 1); }
+
+app.addEventListener("click", e => {
+  const el = e.target.closest("button"); if (!el) return;
+  if (el.dataset.open) { location.hash = "#/r/" + encodeURIComponent(el.dataset.open); return; }
+  if ("back" in el.dataset) { location.hash = "#/"; return; }
+  if (!current) return;
+  const p = loadP(current.id);
+  if ("reset" in el.dataset) { saveP(current.id, { i: [], s: [] }); paint(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (el.dataset.i !== undefined) toggle(p.i, +el.dataset.i);
+  else if (el.dataset.s !== undefined) toggle(p.s, +el.dataset.s);
+  else return;
+  saveP(current.id, p); paint();
+});
+
+function route() {
+  const m = location.hash.match(/^#\/r\/(.+)$/);
+  const r = m && RECIPES.find(x => x.id === decodeURIComponent(m[1]));
+  r ? renderRecipe(r) : renderHome();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
