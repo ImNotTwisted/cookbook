@@ -149,9 +149,9 @@ const RECIPES = [
       ["Dice 1 onion.", "chop"],
       ["Add onion, minced garlic, salt & pepper to skillet.", "skillet"],
       ["Once onion is cooked, add beef.", "beef"],
-      ["Add chili powder, garlic powder, paprika.", "spice"],
-      ["Add broth.", "broth"],
-      ["Add raw pasta.", "pasta"],
+      ["Add chili powder, garlic powder, paprika.", "spicepan"],
+      ["Add broth.", "brothpan"],
+      ["Add raw pasta.", "pastapan"],
       ["Cover and cook 15 min, until pasta is done.", "covercook"],
       ["Add tomato paste and cheese, stir until melted.", "finish"]
     ]
@@ -195,12 +195,21 @@ const STEP_PICS = {
   cheese: [
     '<path fill="#D3A940" d="M5 22L33 11l10 11z"/><path fill="#BE9433" d="M5 22v15h38V22z"/><circle fill="#7E6122" cx="16" cy="29" r="2.5"/><circle fill="#7E6122" cx="28" cy="32" r="2"/><circle fill="#7E6122" cx="36" cy="27" r="1.5"/>',
     '<path d="M5 22L33 11l10 11z"/><path d="M5 22v15h38V22"/><circle cx="16" cy="29" r="2.5"/><circle cx="28" cy="32" r="2"/><circle cx="36" cy="27" r="1.5"/>'],
+  spicepan: [
+    PANF + '<circle fill="#9C5E45" cx="11" cy="23" r="2.2"/><circle fill="#9C5E45" cx="17" cy="22" r="2.2"/><circle fill="#9C5E45" cx="23" cy="23" r="2.2"/><circle fill="#9C5E45" cx="29" cy="22.5" r="2.2"/><g transform="rotate(-140 33 12)"><path fill="#B5543A" d="M28 8h10v11a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z"/><path fill="#7A848C" d="M27 4h12v4H27z"/><path fill="#C9B08A" d="M28 11h10v4H28z"/></g><circle fill="#C9573E" cx="17" cy="13" r="1.3"/><circle fill="#C9573E" cx="21" cy="17" r="1.3"/><circle fill="#C9573E" cx="14" cy="18" r="1.3"/>',
+    PAN + '<circle cx="11" cy="23" r="2.2"/><circle cx="17" cy="22" r="2.2"/><circle cx="23" cy="23" r="2.2"/><circle cx="29" cy="22.5" r="2.2"/><g transform="rotate(-140 33 12)"><path d="M28 8h10v11a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z"/><path d="M27 4h12v4H27z"/></g>'],
+  brothpan: [
+    PANF + '<circle fill="#9C5E45" cx="11" cy="23" r="2.2"/><circle fill="#9C5E45" cx="17" cy="22" r="2.2"/><circle fill="#9C5E45" cx="23" cy="23" r="2.2"/><circle fill="#9C5E45" cx="29" cy="22.5" r="2.2"/><g transform="rotate(-55 33 12)"><path fill="#A88350" d="M27 9l3-4h6l3 4v13H27z"/><path fill="#C9B08A" d="M29 13h8v5h-8z"/></g><path stroke="#C98A45" stroke-width="3" d="M22 8c-3 3-4 8-4 14"/>',
+    PAN + '<circle cx="11" cy="23" r="2.2"/><circle cx="17" cy="22" r="2.2"/><circle cx="23" cy="23" r="2.2"/><circle cx="29" cy="22.5" r="2.2"/><g transform="rotate(-55 33 12)"><path d="M27 9l3-4h6l3 4v13H27z"/><path d="M27 9h12"/></g>'],
+  pastapan: [
+    PANF + '<path fill="#D6AE4F" d="M6.6 16.0A5.5 5.5 0 0 1 16.2 11.5L14.0 13.3A2.6 2.6 0 0 0 9.4 15.5Z"/><path fill="#D6AE4F" d="M19.8 5.5A5.5 5.5 0 0 1 29.4 10.0L26.6 9.5A2.6 2.6 0 0 0 22.0 7.3Z"/><path fill="#D6AE4F" d="M30.2 22.8A5.5 5.5 0 0 1 33.0 12.5L33.0 15.4A2.6 2.6 0 0 0 31.7 20.3Z"/>',
+    PAN + '<path d="M6.6 16.0A5.5 5.5 0 0 1 16.2 11.5L14.0 13.3A2.6 2.6 0 0 0 9.4 15.5Z"/><path d="M19.8 5.5A5.5 5.5 0 0 1 29.4 10.0L26.6 9.5A2.6 2.6 0 0 0 22.0 7.3Z"/><path d="M30.2 22.8A5.5 5.5 0 0 1 33.0 12.5L33.0 15.4A2.6 2.6 0 0 0 31.7 20.3Z"/><path stroke-width="1.6" d="M9 24v-2M20 21v-3M30 25v-2"/>'],
   covercook: [
-    POTF + '<path fill="#6E93B0" d="M6 18c0-5 8-8 18-8s18 3 18 8z"/><circle fill="#3F6482" cx="38" cy="10" r="7.5"/>',
-    POT + '<path d="M6 18c0-5 8-8 18-8s18 3 18 8z"/><path d="M21 10V7h6v3"/><circle cx="38" cy="10" r="7.5"/><path d="M38 10V6.5M38 10l2.5 2"/>'],
+    PANF + '<path fill="#6E93B0" d="M4 25c0-7 7-11 16-11s16 4 16 11z"/><circle fill="#3F6482" cx="39" cy="10" r="7"/>',
+    PAN + '<path d="M4 25c0-7 7-11 16-11s16 4 16 11z"/><path d="M17 14v-3h6v3"/><circle cx="39" cy="10" r="7"/><path d="M39 10V6.5M39 10l2.5 2"/>'],
   finish: [
-    POTF + '<path fill="#C0533C" d="M8 22h32v7H8z"/><path stroke="#E3BC4E" stroke-width="2.6" d="M13 19l3-4M19 20l2-5M26 19l3-4M32 20l2-4"/>',
-    POT + '<path d="M40 3L28 27"/><path d="M15 32c4 3 14 3 18 0"/>'],
+    PANF + '<path fill="#C0533C" d="M6 26c2-5 8-7 14-7s12 2 14 7z"/><path stroke="#E3BC4E" stroke-width="2.4" d="M11 22l3-3M18 21l2-4M25 21l3-3"/><path stroke="#A9794A" stroke-width="3.2" d="M41 4L28 20"/>',
+    PAN + '<path d="M6 26c2-5 8-7 14-7s12 2 14 7"/><path d="M41 4L28 20"/>'],
   stir: [
     POTF + '<path fill="#C27A3E" d="M8 22h32v6H8z"/>',
     POT + '<path d="M38 4L25 28"/><path d="M15 31c4 3 14 3 18 0"/>'],
