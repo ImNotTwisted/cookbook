@@ -159,6 +159,32 @@ const RECIPES = [
       ["Cover and cook 15 min, until pasta is done.", "covercook"],
       ["Add tomato paste and cheese, stir until melted.", "finish"]
     ]
+  },
+  {
+    id: "meal-prep-creamy-chicken-bacon-pasta",
+    title: "Creamy Chicken Bacon Pasta",
+    chips: ["Meal prep", "Chicken", "Slow cooker"],
+    pic: "creamydish", // drawing on the recipe list
+    // Per container. Estimate: 5 containers, boneless skinless thighs, 14 oz beef bacon (cooked, fat drained), added salt not counted.
+    nutrition: { servings: 5, calories: 990, protein: 96, carbs: 52, fiber: 7, fat: 44, sugar: 5 },
+    ingredients: [
+      ["3 lb", "chicken thighs"],
+      ["1 oz", "packet ranch seasoning"],
+      ["2 cups", "chicken broth"],
+      ["8 oz", "1/3-less-fat cream cheese"],
+      ["12–16 oz", "beef bacon"],
+      ["12 oz", "box Brami protein pasta"],
+      ["2 cups", "reduced-fat Mexican cheese"]
+    ],
+    steps: [
+      ["Add chicken, ranch, broth, cream cheese to slow cooker.", "cookeradd"],
+      ["Cook on high 3 hours.", "cookertimer"],
+      ["While chicken cooks, cook bacon.", "bacon"],
+      ["Dice bacon.", "dicebacon"],
+      ["Cook pasta.", "boilpasta"],
+      ["Shred chicken.", "shred"],
+      ["Add bacon, pasta, cheese, stir.", "cookerfinish"]
+    ]
   }
 ];
 
@@ -167,6 +193,14 @@ const PAN = '<path d="M5 26h30c0 7-5 12-12 12h-6C10 38 5 33 5 26z"/><path d="M35
 const PANF = '<path fill="#4A5258" d="M5 26h30c0 7-5 12-12 12h-6C10 38 5 33 5 26z"/>';
 const POT = '<path d="M8 22h32v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M4 26h4M40 26h4"/>';
 const POTF = '<path fill="#557C9C" d="M8 22h32v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/>';
+const COOKER = '<path d="M7 22h34v12c0 4-3 7-7 7H14c-4 0-7-3-7-7z"/><path d="M3 26h4M41 26h4M13 41v3M35 41v3"/><circle cx="24" cy="34" r="2.5"/>';
+const COOKERF = '<path fill="#4A5258" d="M7 22h34v12c0 4-3 7-7 7H14c-4 0-7-3-7-7z"/><circle fill="#C98A45" cx="24" cy="34" r="2.5"/>';
+const BACON = 'M8 20c3-3 5 1 8-2c3-3 5 1 8-2v4c-3 3-5-1-8 2c-3 3-5-1-8 2z';
+const KNIFEF = '<path fill="#7F8B96" d="M29 36L41 7c3 2 5 6 4 10L34 39z"/><path stroke="#8A5A3C" stroke-width="4.5" d="M29 36l-3 8"/>';
+const KNIFE = '<path d="M29 36L41 7c3 2 5 6 4 10L34 39z"/><path d="M29 36l-3 8"/>';
+const MACF = '<path fill="#D6AE4F" d="M6.6 16.0A5.5 5.5 0 0 1 16.2 11.5L14.0 13.3A2.6 2.6 0 0 0 9.4 15.5Z"/><path fill="#D6AE4F" d="M19.8 5.5A5.5 5.5 0 0 1 29.4 10.0L26.6 9.5A2.6 2.6 0 0 0 22.0 7.3Z"/><path fill="#D6AE4F" d="M30.2 22.8A5.5 5.5 0 0 1 33.0 12.5L33.0 15.4A2.6 2.6 0 0 0 31.7 20.3Z"/>';
+const MAC = '<path d="M6.6 16.0A5.5 5.5 0 0 1 16.2 11.5L14.0 13.3A2.6 2.6 0 0 0 9.4 15.5Z"/><path d="M19.8 5.5A5.5 5.5 0 0 1 29.4 10.0L26.6 9.5A2.6 2.6 0 0 0 22.0 7.3Z"/><path d="M30.2 22.8A5.5 5.5 0 0 1 33.0 12.5L33.0 15.4A2.6 2.6 0 0 0 31.7 20.3Z"/>';
+const FORKS = '<path d="M17 2v10M13 12h8M13 12v6M17 12v6M21 12v6M31 2v10M27 12h8M27 12v6M31 12v6M35 12v6"/>';
 // Each drawing: [color fills, line art] or just line art. Color always shows; done steps fade.
 const STEP_PICS = {
   chop: [
@@ -219,6 +253,34 @@ const STEP_PICS = {
     '<path stroke="#8A9096" stroke-width="1" stroke-dasharray="1.6 2" d="M13.5 22l9.5 9.5M13.5 31l7 7M17 13.5l15 15M24.5 8.5l8.5 8.5M31.5 22l-9 9M31.5 31l-6 6M28.5 10.5l-15 15M21 9.5l-7.5 7.5"/><path stroke="#8A9096" d="M11 42V19c0-7.5 5-12.5 11.5-12.5S34 11.5 34 19v23"/><path fill="#F1EFEA" stroke="#8A9096" d="M33.4 24.5c3.6-1.2 7 .6 7.4 4 .4 3.4-2.2 5.8-5.6 6.2l-2 .2"/><path stroke="#8A9096" d="M9 37h27v8H9z"/><path stroke="#8A9096" stroke-width="1" stroke-dasharray="1.6 2" d="M10 41h25"/>'],
   dish: [
     '<ellipse fill="#C25A36" cx="24" cy="24" rx="18.5" ry="6.5"/><ellipse stroke="#E6E8EA" stroke-width="2.4" cx="24" cy="24" rx="18.5" ry="6.5"/><path fill="#C25A36" d="M9 24.5c1.4-3.6 5.2-6 10-7 3.2-2.4 8.6-2.4 11.6 0 4.8 1 8.6 3.4 10 7-3 2.6-9 4-15.8 4S12 27.1 9 24.5z"/><path fill="#F2CF5E" d="M15 21.5c2.6-2.4 7-3.4 10.5-2.6 3.4.7 6.4.6 7.8 2.3 1 1.3-.8 2.5-3 2.2-1.8-.2-2.8 1.3-5 1.1-2.3-.2-3-1.8-5.3-1.4-2.2.4-4 .1-5-.6-.6-.4-.6-.7 0-1z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M11.8 21.8A3.4 3.4 0 0 1 18.3 22.4L16.6 22.7A1.6 1.6 0 0 0 13.5 22.5Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M19.8 16.8A3.4 3.4 0 0 1 23.6 22.2L22.2 21.0A1.6 1.6 0 0 0 20.5 18.5Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M24.7 18.9A3.4 3.4 0 0 1 31.2 18.3L29.5 19.0A1.6 1.6 0 0 0 26.4 19.2Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M31.3 20.4A3.4 3.4 0 0 1 36.7 24.2L35.0 23.5A1.6 1.6 0 0 0 32.5 21.8Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M25.7 22.6A3.4 3.4 0 0 1 24.0 28.9L24.0 27.1A1.6 1.6 0 0 0 24.8 24.1Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M14.2 27.6A3.4 3.4 0 0 1 20.1 24.8L18.7 26.0A1.6 1.6 0 0 0 15.9 27.3Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M29.4 24.2A3.4 3.4 0 0 1 32.2 30.1L31.0 28.7A1.6 1.6 0 0 0 29.7 25.9Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M23.1 15.3A3.4 3.4 0 0 1 29.4 17.0L27.6 17.0A1.6 1.6 0 0 0 24.6 16.2Z"/><circle fill="#7E4630" cx="19" cy="23.5" r="1.3"/><circle fill="#7E4630" cx="25" cy="21.5" r="1.3"/><circle fill="#7E4630" cx="30.5" cy="24.5" r="1.3"/><circle fill="#7E4630" cx="21.5" cy="27.5" r="1.3"/><circle fill="#7E4630" cx="27.5" cy="26.5" r="1.3"/><circle fill="#7E4630" cx="13.5" cy="26" r="1.3"/><circle fill="#7E4630" cx="34.5" cy="26.5" r="1.3"/><path fill="#557C9C" d="M5.5 24c0 10 8.3 17.5 18.5 17.5S42.5 34 42.5 24c0 3.6-8.3 6.5 -18.5 6.5S5.5 27.6 5.5 24z"/>',
+    '<path d="M5.5 24c0 10 8.3 17.5 18.5 17.5S42.5 34 42.5 24"/><path d="M5.5 24c0 3.6 8.3 6.5 18.5 6.5S42.5 27.6 42.5 24"/><path d="M18.5 41.5h11"/><path stroke-width="1.7" d="M17 11c-1.6-1.6 1.6-3.2 0-5.4M24 9.5c-1.6-1.6 1.6-3.2 0-5.4M31 11c-1.6-1.6 1.6-3.2 0-5.4"/>'],
+  cookeradd: [
+    COOKERF + '<path fill="#D9A87A" d="M10 22c0-4 3-7 7-7s6 3 6 7z"/><path fill="#D9A87A" d="M25 22c0-3 3-6 6-6s6 3 6 6z"/><rect fill="#EDE6D6" x="17" y="7" width="12" height="8" rx="1" transform="rotate(-10 23 11)"/><circle fill="#8FB36A" cx="12" cy="9" r="1.2"/><circle fill="#8FB36A" cx="35" cy="8" r="1.2"/><circle fill="#8FB36A" cx="38" cy="12" r="1.2"/>',
+    COOKER + '<path d="M10 22c0-4 3-7 7-7s6 3 6 7"/><path d="M25 22c0-3 3-6 6-6s6 3 6 6"/><rect x="17" y="7" width="12" height="8" rx="1" transform="rotate(-10 23 11)"/>'],
+  cookertimer: [
+    COOKERF + '<path fill="#6E93B0" d="M6 22c0-5 8-8 18-8s18 3 18 8z"/><circle fill="#3F6482" cx="39" cy="9" r="7"/>',
+    COOKER + '<path d="M6 22c0-5 8-8 18-8s18 3 18 8z"/><path d="M21 14v-3h6v3"/><circle cx="39" cy="9" r="7"/><path d="M39 9V5.5M39 9l2.5 2"/>'],
+  bacon: [
+    PANF + '<path fill="#B5543A" d="' + BACON + '"/><path fill="#B5543A" transform="translate(8 -6)" d="' + BACON + '"/><path stroke="#E6C2A6" stroke-width="1.2" d="M8 22c3-3 5 1 8-2c3-3 5 1 8-2"/><path stroke="#E6C2A6" stroke-width="1.2" transform="translate(8 -6)" d="M8 22c3-3 5 1 8-2c3-3 5 1 8-2"/>',
+    PAN + '<path d="' + BACON + '"/><path transform="translate(8 -6)" d="' + BACON + '"/>'],
+  dicebacon: [
+    KNIFEF + '<path fill="#B5543A" transform="translate(-4 -6)" d="' + BACON + '"/><rect fill="#B5543A" x="6" y="32" width="4.5" height="4.5" rx="1"/><rect fill="#B5543A" x="13" y="36" width="4.5" height="4.5" rx="1"/><rect fill="#B5543A" x="19" y="31" width="4.5" height="4.5" rx="1"/><rect fill="#B5543A" x="10" y="40" width="4.5" height="4.5" rx="1"/>',
+    KNIFE + '<path transform="translate(-4 -6)" d="' + BACON + '"/><rect x="6" y="32" width="4.5" height="4.5" rx="1"/><rect x="13" y="36" width="4.5" height="4.5" rx="1"/><rect x="19" y="31" width="4.5" height="4.5" rx="1"/><rect x="10" y="40" width="4.5" height="4.5" rx="1"/>'],
+  boilpasta: [
+    POTF + MACF,
+    POT + MAC + '<path stroke-width="1.6" d="M9 20v-2M20 18v-3M38 19v-2"/>'],
+  shred: [
+    COOKERF + '<path fill="#D9A87A" d="M9 22c2-3 6-4 10-3 3-2 8-2 11 0 4-1 8 0 9 3z"/>',
+    COOKER + '<path d="M9 22c2-3 6-4 10-3 3-2 8-2 11 0 4-1 8 0 9 3"/><path stroke-width="1.2" d="M11 21l3-1M23 20l3 1M36 21l-3-1"/>' + FORKS],
+  cookerfinish: [
+    COOKERF + '<path fill="#E3CFA0" d="M8 22c2-4 8-6 16-6s14 2 16 6z"/><rect fill="#D6AE4F" x="12" y="17" width="5" height="3" rx="1.5" transform="rotate(-20 14 18)"/><rect fill="#D6AE4F" x="26" y="16" width="5" height="3" rx="1.5" transform="rotate(15 28 17)"/><rect fill="#B5543A" x="19" y="17" width="3" height="3" rx=".7"/><rect fill="#B5543A" x="32" y="19" width="3" height="3" rx=".7"/><path stroke="#E8A94A" stroke-width="2" d="M14 21l3-2M23 20l3-2"/><path stroke="#A9794A" stroke-width="3.2" d="M43 3L30 19"/>',
+    COOKER + '<path d="M8 22c2-4 8-6 16-6s14 2 16 6"/><path d="M43 3L30 19"/>'],
+  creamydish: [
+    '<ellipse fill="#E3CFA0" cx="24" cy="24" rx="18.5" ry="6.5"/><ellipse stroke="#E6E8EA" stroke-width="2.4" cx="24" cy="24" rx="18.5" ry="6.5"/><path fill="#E3CFA0" d="M9 24.5c1.4-3.6 5.2-6 10-7 3.2-2.4 8.6-2.4 11.6 0 4.8 1 8.6 3.4 10 7-3 2.6-9 4-15.8 4S12 27.1 9 24.5z"/><path fill="#E8A94A" d="M15 21.5c2.6-2.4 7-3.4 10.5-2.6 3.4.7 6.4.6 7.8 2.3 1 1.3-.8 2.5-3 2.2-1.8-.2-2.8 1.3-5 1.1-2.3-.2-3-1.8-5.3-1.4-2.2.4-4 .1-5-.6-.6-.4-.6-.7 0-1z"/>'
+    + '<path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M11.8 21.8A3.4 3.4 0 0 1 18.3 22.4L16.6 22.7A1.6 1.6 0 0 0 13.5 22.5Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M24.7 18.9A3.4 3.4 0 0 1 31.2 18.3L29.5 19.0A1.6 1.6 0 0 0 26.4 19.2Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M25.7 22.6A3.4 3.4 0 0 1 24.0 28.9L24.0 27.1A1.6 1.6 0 0 0 24.8 24.1Z"/><path fill="#E8BE55" stroke="#A87C26" stroke-width=".7" d="M29.4 24.2A3.4 3.4 0 0 1 32.2 30.1L31.0 28.7A1.6 1.6 0 0 0 29.7 25.9Z"/>'
+    + '<path stroke="#F4E4C6" stroke-width="1.6" d="M17 25l3-1.5M20.5 19.5l2.5 1M33 21.5l2.5 1.5M12.5 25.5l2 .5"/>'
+    + '<rect fill="#A8463C" x="18" y="22" width="2.8" height="2.8" rx=".6"/><rect fill="#A8463C" x="27" y="21" width="2.8" height="2.8" rx=".6"/><rect fill="#A8463C" x="22" y="26" width="2.8" height="2.8" rx=".6"/><rect fill="#A8463C" x="33.5" y="25" width="2.8" height="2.8" rx=".6"/><rect fill="#A8463C" x="14" y="23.5" width="2.8" height="2.8" rx=".6"/>'
+    + '<path fill="#557C9C" d="M5.5 24c0 10 8.3 17.5 18.5 17.5S42.5 34 42.5 24c0 3.6-8.3 6.5 -18.5 6.5S5.5 27.6 5.5 24z"/>',
     '<path d="M5.5 24c0 10 8.3 17.5 18.5 17.5S42.5 34 42.5 24"/><path d="M5.5 24c0 3.6 8.3 6.5 18.5 6.5S42.5 27.6 42.5 24"/><path d="M18.5 41.5h11"/><path stroke-width="1.7" d="M17 11c-1.6-1.6 1.6-3.2 0-5.4M24 9.5c-1.6-1.6 1.6-3.2 0-5.4M31 11c-1.6-1.6 1.6-3.2 0-5.4"/>'],
   stir: [
     POTF + '<path fill="#C27A3E" d="M8 22h32v6H8z"/>',
