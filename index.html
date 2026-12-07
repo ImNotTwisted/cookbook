@@ -50,6 +50,9 @@ svg{display:block}
 .card .t{font-size:23px;font-weight:700;letter-spacing:-.01em}
 .card .m{color:var(--dim);font-size:16px;margin-top:3px}
 .card .go{margin-left:auto;color:var(--dim);flex:none}
+.card{padding-left:16px}
+.card .art{width:68px;height:68px}
+.card .art .pic{width:54px;height:54px}
 
 /* Recipe view */
 .topbar{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--bar-ink);
@@ -130,6 +133,7 @@ const RECIPES = [
     id: "meal-prep-hamburger-helper",
     title: "Hamburger Helper",
     chips: ["Meal prep", "Ground beef"],
+    pic: "mitt", // drawing on the recipe list
     // Per container. Estimate: 80/20 beef (not drained), chicken stock, 5 containers, added salt not counted.
     nutrition: { servings: 5, calories: 800, protein: 60, carbs: 53, fiber: 7, fat: 38, sugar: 5 },
     ingredients: [
@@ -210,6 +214,9 @@ const STEP_PICS = {
   finish: [
     PANF + '<path fill="#C0533C" d="M6 26c2-5 8-7 14-7s12 2 14 7z"/><path stroke="#E3BC4E" stroke-width="2.4" d="M11 22l3-3M18 21l2-4M25 21l3-3"/><path stroke="#A9794A" stroke-width="3.2" d="M41 4L28 20"/>',
     PAN + '<path d="M6 26c2-5 8-7 14-7s12 2 14 7"/><path d="M41 4L28 20"/>'],
+  mitt: [
+    '<path fill="#D9874A" d="M17 38V18c0-7 4-12 10-12s10 5 10 12v20z"/><path fill="#D9874A" d="M17 31c-5-1-9-5-9-10 0-3 2-5 5-4 2 1 4 4 4 6z"/><path fill="#E9DFC9" d="M15 37h24v8H15z"/><circle fill="#17191A" cx="23.5" cy="20" r="1.8"/><circle fill="#17191A" cx="30.5" cy="20" r="1.8"/><circle fill="#E9A07A" cx="21" cy="25" r="2"/><circle fill="#E9A07A" cx="33" cy="25" r="2"/><path stroke="#17191A" stroke-width="1.8" d="M23 26c2 3 6 3 8 0"/>',
+    '<path d="M17 38V18c0-7 4-12 10-12s10 5 10 12v20"/><path d="M17 31c-5-1-9-5-9-10 0-3 2-5 5-4 2 1 4 4 4 6"/><path d="M15 37h24v8H15z"/><path stroke-width="1.2" stroke-dasharray="1.5 2.5" d="M17 41h20"/>'],
   stir: [
     POTF + '<path fill="#C27A3E" d="M8 22h32v6H8z"/>',
     POT + '<path d="M38 4L25 28"/><path d="M15 31c4 3 14 3 18 0"/>'],
@@ -272,6 +279,7 @@ function renderHome() {
     <main class="list">
       ${RECIPES.map(r => `
         <button class="card" data-open="${esc(r.id)}">
+          ${STEP_PICS[r.pic] ? `<span class="art">${picSVG(r.pic)}</span>` : ""}
           <div><div class="t">${esc(r.title)}</div><div class="m">${r.ingredients.length} ingredients · ${r.steps.length} steps</div></div>
           <span class="go">${chevronR}</span>
         </button>`).join("")}
