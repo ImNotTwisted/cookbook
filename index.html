@@ -94,6 +94,25 @@ main.recipe{padding:8px var(--gut-r) calc(40px + var(--sa-b)) var(--gut-l)}
 .step.on .txt{color:var(--done)}
 .step.on .num{background:transparent;color:var(--done);box-shadow:inset 0 0 0 2px var(--done)}
 .step:active{transform:scale(.985)}
+
+/* Nutrition Facts label (simplified) */
+.nf{background:#fff;color:#000;border:1.5px solid #000;border-radius:6px;padding:10px 14px 12px;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 0 0 1px var(--line)}
+.nf h3{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1;margin-bottom:4px}
+.nf .serv{font-size:17px;padding-bottom:6px}
+.nf .bar{background:#000}
+.nf .bar.thick{height:10px}
+.nf .bar.med{height:5px}
+.nf .cal{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0 2px}
+.nf .cal small{display:block;font-size:13px;font-weight:700}
+.nf .cal b{font-size:30px;font-weight:900;line-height:1}
+.nf .cal .big{font-size:44px;font-weight:900;line-height:1}
+.nf .r{display:flex;justify-content:space-between;font-size:19px;padding:7px 0;border-top:1px solid #000}
+.nf .bar + .r{border-top:0}
+.nf .r b{font-weight:800}
+.nf .r.sub{padding-left:20px}
+.nf .r.sub span:first-child{font-weight:400}
+.nf .note{font-size:13px;line-height:1.35;padding-top:8px}
 </style>
 </head>
 <body>
@@ -105,7 +124,9 @@ const RECIPES = [
   {
     id: "meal-prep-hamburger-helper",
     title: "Meal Prep Hamburger Helper",
-    chips: ["Large electric skillet", "Meal prep"],
+    chips: ["Meal prep"],
+    // Per serving. Estimate: 93/7 beef (not drained), 6 servings, added salt not counted.
+    nutrition: { servings: 6, calories: 530, protein: 60, carbs: 43, fiber: 6, fat: 12, sugar: 3 },
     ingredients: [
       ["1", "yellow onion"],
       ["1 tbsp", "minced garlic"],
@@ -193,6 +214,28 @@ function renderHome() {
     </main>`;
 }
 
+function nutritionHTML(n) {
+  const row = (label, val, sub) =>
+    `<div class="r${sub ? " sub" : ""}"><span>${sub ? esc(label) : `<b>${esc(label)}</b>`}</span><b>${esc(val)}g</b></div>`;
+  return `
+    <section class="sec">
+      <div class="nf">
+        <h3>Nutrition Facts</h3>
+        <div class="serv">${esc(n.servings)} servings · per serving</div>
+        <div class="bar thick"></div>
+        <div class="cal"><div><small>Amount per serving</small><b>Calories</b></div><span class="big">${esc(n.calories)}</span></div>
+        <div class="bar med"></div>
+        ${row("Protein", n.protein)}
+        ${row("Total Carbs", n.carbs)}
+        ${row("Fiber", n.fiber, true)}
+        ${row("Sugar", n.sugar, true)}
+        ${row("Total Fat", n.fat)}
+        <div class="bar med"></div>
+        <div class="note">Estimated from ingredients.</div>
+      </div>
+    </section>`;
+}
+
 function renderRecipe(r) {
   current = r;
   freshen(r, true);
@@ -204,6 +247,7 @@ function renderRecipe(r) {
       ${(r.chips || []).length ? `<div class="chips">${r.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
     </header>
     <main class="recipe">
+      ${r.nutrition ? nutritionHTML(r.nutrition) : ""}
       <section class="sec">
         <h2><span>Ingredients</span><span class="n" id="ni"></span></h2>
         <div class="group">
