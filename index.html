@@ -354,16 +354,12 @@ function nowStep(r, p) {
   if (Number.isInteger(p.c) && p.c < r.steps.length && !p.s.includes(p.c)) return p.c;
   return r.steps.findIndex((_, k) => !p.s.includes(k));
 }
-/* Tap a step: current -> done (move on); done -> undo it; any other -> make it current */
+/* Tap a step: the current step -> done, move to the next.
+   Any other step -> it becomes current; every step before it is done, it and later ones are not. */
 function tapStep(r, p, k) {
-  const now = nowStep(r, p);
-  if (p.s.includes(k)) { toggle(p.s, k); p.c = k; }
-  else if (k === now) {
-    p.s.push(k);
-    const after = r.steps.findIndex((_, j) => j > k && !p.s.includes(j));
-    p.c = after >= 0 ? after : undefined;
-  }
-  else p.c = k;
+  if (k === nowStep(r, p)) p.s.push(k);
+  else p.s = r.steps.map((_, j) => j).filter(j => j < k);
+  delete p.c;
 }
 
 app.addEventListener("click", e => {
